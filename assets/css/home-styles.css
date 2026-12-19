@@ -262,8 +262,14 @@ body {
 }
 
 @media (max-width: 768px) {
+  /* Open sidebar and its overlay sit above the fixed mobile TOC bar (1001), so it can't cover the theme toggle */
   .sidebar {
     transform: translateX(-100%);
+    z-index: 1003;
+  }
+
+  .overlay {
+    z-index: 1002;
   }
 
   .sidebar.open {

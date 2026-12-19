@@ -37,6 +37,8 @@ module.exports = function (eleventyConfig) {
 
   // Global data
   eleventyConfig.addGlobalData("currentYear", new Date().getFullYear());
+  // Appended to local CSS URLs so a deploy isn't hidden behind the CDN's 4-hour browser cache
+  eleventyConfig.addGlobalData("buildVersion", Date.now().toString(36));
 
   // Notes collection — sorted by git last-commit date so order is consistent in CI/deployment
   const gitLastModified = (inputPath) => {
