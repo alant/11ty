@@ -16,21 +16,19 @@ tags:
 出站后觉得应该先吃午饭，在点评上看中了家餐馆叫銀や， 结果跑到门口看到贴纸说五一长假不开/(ㄒoㄒ)/~~。 后来又看到一家大和屋，在大丸百货的 13 层。 这时才发现箱子其实是存在地铁四ツ橋站了。。。心斋桥和四ツ橋站在地下有通道是通的。。。
 
 大丸百货都是高级牌子，大和屋门口站的是和服服务员，门口装修讲究，差点没敢进去。但是想想既然来了，吃吧😝。两人含税约人民币 ￥810.6 
-<img src="/assets/images/201805-osaka-kyoto/receipt.jpg" alt="receipt.jpg" class="responsive-image">
 
-第一道是海胆，鲍鱼刺身
+![大和屋的收据](receipt.jpg "收据：两人含税 12,960 日元"){.thumb}
 
-<img src="/assets/images/201805-osaka-kyoto/abalone.jpg" alt="abalone.jpg" class="responsive-image">
+![海胆，鲍鱼刺身](abalone.jpg "第一道：海胆，鲍鱼刺身")
 
 后面几道就不一一报菜名了（其实有些可能也说不上来）直接上图吧：
 
-<img src="/assets/images/201805-osaka-kyoto/sashimi.jpg" alt="sashimi.jpg" class="responsive-image">
-
-<img src="/assets/images/201805-osaka-kyoto/grilled.jpg" alt="grilled.jpg" class="responsive-image">
-
-<img src="/assets/images/201805-osaka-kyoto/soup.jpg" alt="soup.jpg" class="responsive-image">
-
-<img src="/assets/images/201805-osaka-kyoto/desert.jpg" alt="desert.jpg" class="responsive-image">
+{% gallery %}
+![刺身](sashimi.jpg "刺身")
+![烤物](grilled.jpg "烤物")
+![汤](soup.jpg "汤")
+![甜品](desert.jpg "甜品")
+{% endgallery %}
 
 吃完饭去看了一家墨镜店， 结果特别小。 然后就去四ツ橋站取行李，然后走地下通道前往心斋桥坐地铁去难波站
 

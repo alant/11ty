@@ -5,9 +5,11 @@
     "@uncenter/eleventy-plugin-toc": "^2.1.2"
   },
   "dependencies": {
+    "@11ty/eleventy-img": "^7.1.1",
     "markdown-it": "^14.1.0",
     "markdown-it-anchor": "^9.0.1",
     "markdown-it-attrs": "^4.1.6",
+    "markdown-it-image-figures": "^2.1.1",
     "markdown-it-math": "^4.1.1",
     "markdown-it-ruby": "^1.1.2"
   }

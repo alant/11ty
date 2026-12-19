@@ -52,7 +52,7 @@
       <!-- Sidebar -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-          <img src="/assets/images/avatar.jpg" alt="Profile Photo" class="profile-picture">
+          <img src="/assets/images/avatar.jpg" alt="Profile Photo" class="profile-picture" eleventy:widths="80,160" sizes="80px" loading="eager">
           <h3 class="sidebar-title"></h3>
         </div>
         <nav class="sidebar-nav">
@@ -229,5 +229,46 @@
       });
       {% endif %}
     </script>
+    {% if '<img' in content %}
+    <!-- Photos: click (or Enter) to view full screen; swipe / arrow keys through every photo in the note -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
+    <script type="module">
+      import PhotoSwipe from 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js';
+
+      const photos = [...document.querySelectorAll('.content section img')].filter(img => !img.closest('a'));
+      // The largest generated size, from the <picture>'s WebP sources (or the <img> itself)
+      const largest = (img) => {
+        const srcset = img.closest('picture')?.querySelector('source[type="image/webp"]')?.srcset || img.srcset;
+        const candidates = srcset.split(',').map(c => c.trim().split(/\s+/)).map(([src, w]) => ({ src, w: parseInt(w) }));
+        return candidates.length && candidates[0].src ? candidates.reduce((a, b) => (b.w > a.w ? b : a)) : { src: img.src, w: img.naturalWidth };
+      };
+      const dataSource = photos.map(img => {
+        const { src, w } = largest(img);
+        const ratio = img.getAttribute('height') / img.getAttribute('width');
+        const caption = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt;
+        return { src, width: w, height: Math.round(w * ratio), alt: img.alt, caption };
+      });
+
+      const open = (index) => {
+        const pswp = new PhotoSwipe({ dataSource, index, bgOpacity: 0.92 });
+        pswp.on('uiRegister', () => {
+          pswp.ui.registerElement({
+            name: 'caption',
+            appendTo: 'root',
+            onInit: (el) => pswp.on('change', () => { el.textContent = pswp.currSlide.data.caption || ''; }),
+          });
+        });
+        pswp.init();
+      };
+
+      photos.forEach((img, i) => {
+        img.classList.add('zoomable');
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.addEventListener('click', () => open(i));
+        img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+      });
+    </script>
+    {% endif %}
   </body>
 </html>

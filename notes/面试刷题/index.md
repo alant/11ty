@@ -483,7 +483,7 @@ class Solution:
 Given the root of a binary tree, return the postorder traversal of its nodes' values.
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2020/08/28/pre1.jpg" alt="Binary Tree Postorder Traversal example1" class="responsive-image">
+<img src="pre1.jpg" alt="Binary Tree Postorder Traversal example1" class="responsive-image">
 Input: root = [1,null,2,3]
 Output: [3,2,1]
 
@@ -711,7 +711,7 @@ struct Node {
 Populate each next pointer to point to its next right node. If there is no next right node, the next pointer should be set to NULL.
 Initially, all next pointers are set to NULL.
 Example:
-<img src="https://assets.leetcode.com/uploads/2019/02/14/116_sample.png" alt="Populating Next Right Pointers example" class="responsive-image">
+<img src="116_sample.png" alt="Populating Next Right Pointers example" class="responsive-image">
 
 递归：
 ```python
@@ -742,7 +742,7 @@ struct Node {
 Populate each next pointer to point to its next right node. If there is no next right node, the next pointer should be set to NULL.
 Initially, all next pointers are set to NULL.
 Example:
-<img src="https://assets.leetcode.com/uploads/2019/02/15/117_sample.png" alt="Populating Next Right Pointers example II" class="responsive-image">
+<img src="117_sample.png" alt="Populating Next Right Pointers example II" class="responsive-image">
 Note:
 You may only use constant extra space.
 Recursive approach is fine, implicit stack space does not count as extra space for this problem.
@@ -1361,7 +1361,7 @@ class Solution:
 Given a binary search tree (BST), find the lowest common ancestor (LCA) of two given nodes in the BST.
 According to the definition of LCA on Wikipedia: “The lowest common ancestor is defined between two nodes p and q as the lowest node in T that has both p and q as descendants (where we allow a node to be a descendant of itself).”
 Given binary search tree:  root = [6,2,8,0,4,7,9,null,null,3,5]
-<img src="https://assets.leetcode.com/uploads/2018/12/14/binarysearchtree_improved.png" alt="LCA of BST example" class="responsive-image">
+<img src="binarysearchtree_improved.png" alt="LCA of BST example" class="responsive-image">
 Example 1:
 Input: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8
 Output: 6
@@ -2323,7 +2323,7 @@ Example 1:
 Input: [3,5,1,6,2,0,8,null,null,7,4]
 Output: [2,7,4]
 Explanation:
-<img src="https://s3-lc-upload.s3.amazonaws.com/uploads/2018/07/01/sketch1.png" alt="Smallest Subtree with all the Deepest Nodes example" class="responsive-image">
+<img src="sketch1.png" alt="Smallest Subtree with all the Deepest Nodes example" class="responsive-image">
 We return the node with value 2, colored in yellow in the diagram.
 The nodes colored in blue are the deepest nodes of the tree.
 The input "[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]" is a serialization of the given tree.
@@ -2364,13 +2364,13 @@ class Solution:
 
 Convert a BST to a sorted circular doubly-linked list in-place. Think of the left and right pointers as synonymous to the previous and next pointers in a doubly-linked list.
 Let's take the following BST as an example, it may help you understand the problem better:
-<img src="https://assets.leetcode.com/uploads/2018/10/12/bstdlloriginalbst.png" alt="bstdll original bst example" class="responsive-image">
+<img src="bstdlloriginalbst.png" alt="bstdll original bst example" class="responsive-image">
 We want to transform this BST into a circular doubly linked list. Each node in a doubly linked list has a predecessor and successor. For a circular doubly linked list, the predecessor of the first element is the last element, and the successor of the last element is the first element.
 The figure below shows the circular doubly linked list for the BST above. The "head" symbol means the node it points to is the smallest element of the linked list.
-<img src="https://assets.leetcode.com/uploads/2018/10/12/bstdllreturndll.png" alt="bstdll return dll example" class="responsive-image">
+<img src="bstdllreturndll.png" alt="bstdll return dll example" class="responsive-image">
 Specifically, we want to do the transformation in place. After the transformation, the left pointer of the tree node should point to its predecessor, and the right pointer should point to its successor. We should return the pointer to the first element of the linked list.
 The figure below shows the transformed BST. The solid line indicates the successor relationship, while the dashed line means the predecessor relationship.
-<img src="https://assets.leetcode.com/uploads/2018/10/12/bstdllreturnbst.png" alt="bstdll return bst example" class="responsive-image">
+<img src="bstdllreturnbst.png" alt="bstdll return bst example" class="responsive-image">
 ```
 Example 1:
 Input: {4,2,5,1,3}
@@ -2564,7 +2564,7 @@ Return the merged tree.
 Note: The merging process must start from the root nodes of both trees.
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2021/02/05/merge.jpg" alt="Example 1 image" class="responsive-image">
+<img src="merge.jpg" alt="Example 1 image" class="responsive-image">
 Input: root1 = [1,3,2,5], root2 = [2,1,3,null,4,null,7]
 Output: [3,4,5,5,4,null,7]
 Example 2:
@@ -2635,13 +2635,13 @@ The path sum of a path is the sum of the node's values in the path.
 Given the root of a binary tree, return the maximum path sum of any non-empty path. 
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2020/10/13/exx1.jpg" alt="example1" class="responsive-image">
+<img src="exx1.jpg" alt="example1" class="responsive-image">
 Input: root = [1,2,3]
 Output: 6
 Explanation: The optimal path is 2 -> 1 -> 3 with a path sum of 2 + 1 + 3 = 6.
 
 Example 2:
-<img src="https://assets.leetcode.com/uploads/2020/10/13/exx2.jpg" alt="example2" class="responsive-image">
+<img src="exx2.jpg" alt="example2" class="responsive-image">
 Input: root = [-10,9,20,null,null,15,7]
 Output: 42
 Explanation: The optimal path is 15 -> 20 -> 7 with a path sum of 15 + 20 + 7 = 42.
@@ -2896,13 +2896,13 @@ Definition of a complete binary tree from Wikipedia:
 In a complete binary tree every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible. It can have between 1 and 2h nodes inclusive at the last level h.
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2018/12/15/complete-binary-tree-1.png" alt="Check Completeness of a Binary Tree example1" class="responsive-image">
+<img src="complete-binary-tree-1.png" alt="Check Completeness of a Binary Tree example1" class="responsive-image">
 Input: [1,2,3,4,5,6]
 Output: true
 Explanation: Every level before the last is full (ie. levels with node-values {1} and {2, 3}), and all nodes in the last level ({4, 5, 6}) are as far left as possible.
 
 Example 2:
-<img src="https://assets.leetcode.com/uploads/2018/12/15/complete-binary-tree-2.png" alt="Check Completeness of a Binary Tree example1" class="responsive-image">
+<img src="complete-binary-tree-2.png" alt="Check Completeness of a Binary Tree example1" class="responsive-image">
 Input: [1,2,3,4,5,null,7]
 Output: false
 Explanation: The node with value 7 isn't as far left as possible.
@@ -4765,7 +4765,7 @@ class Solution:
 Given n non-negative integers a1, a2, ..., an , where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
 
 Note: You may not slant the container and n is at least 2.
-<img src="https://s3-lc-upload.s3.amazonaws.com/uploads/2018/07/17/question_11.jpg" alt="Container With Most Water example" class="responsive-image">
+<img src="question_11.jpg" alt="Container With Most Water example" class="responsive-image">
 The above vertical lines are represented by array [1,8,6,2,5,4,8,3,7]. In this case, the max area of water (blue section) the container can contain is 49.
 
 Example:
@@ -4918,7 +4918,7 @@ An adjacency list is a collection of unordered lists used to represent a finite 
 The given node will always be the first node with val = 1. You must return the copy of the given node as a reference to the cloned graph.
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2019/11/04/133_clone_graph_question.png" alt="graph example" class="responsive-image">
+<img src="133_clone_graph_question.png" alt="graph example" class="responsive-image">
 Input: adjList = [[2,4],[1,3],[2,4],[1,3]]
 Output: [[2,4],[1,3],[2,4],[1,3]]
 Explanation: There are 4 nodes in the graph.
@@ -5400,7 +5400,7 @@ Clarification
 
 Example:
 For graph as follow:
-<img src="/images/lintcode_127_topo_1.jpeg" alt="graph example" class="responsive-image">
+<img src="lintcode_127_topo_1.jpg" alt="graph example" class="responsive-image">
 The topological order can be:
 [0, 1, 2, 3, 4, 5]
 [0, 2, 3, 1, 5, 4]
@@ -5690,7 +5690,7 @@ Given the root of a binary tree and an integer targetSum, return the number of p
 The path does not need to start or end at the root or a leaf, but it must go downwards (i.e., traveling only from parent nodes to child nodes).
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2021/04/09/pathsum3-1-tree.jpg" alt="437. Path Sum III Example 1" class="responsive-image">
+<img src="pathsum3-1-tree.jpg" alt="437. Path Sum III Example 1" class="responsive-image">
 
 Input: root = [10,5,-3,3,2,null,11,3,-2,null,1], targetSum = 8
 Output: 3
@@ -6706,7 +6706,7 @@ class Solution:
 ### [17. Letter Combinations of a Phone Number (Medium)](https://leetcode.com/problems/letter-combinations-of-a-phone-number/description/)
 Given a string containing digits from 2-9 inclusive, return all possible letter combinations that the number could represent.
 A mapping of digit to letters (just like on the telephone buttons) is given below. Note that 1 does not map to any letters.
-<img src="/images/leetcode_17_lett_1.png" alt="keypad example" class="responsive-image">
+<img src="leetcode_17_lett_1.png" alt="keypad example" class="responsive-image" style="width: 300px" sizes="300px">
 Example:
 Input: "23"
 Output: ["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"].
@@ -6813,7 +6813,7 @@ Input 3: destination coordinate (rowDest, colDest) = (4, 4)
 Output: true
 Explanation: One possible way is : left -> down -> left -> down -> right -> down -> right.
 ```
-<img src="https://leetcode.com/static/images/problemset/maze_1_example_1.png" alt="the maze example 1" class="responsive-image">
+<img src="maze_1_example_1.png" alt="the maze example 1" class="responsive-image">
 
 Example 2
 ```
@@ -6829,7 +6829,7 @@ Input 3: destination coordinate (rowDest, colDest) = (3, 2)
 Output: false
 Explanation: There is no way for the ball to stop at the destination.
 ```
-<img src="https://leetcode.com/static/images/problemset/maze_1_example_2.png" alt="the maze example 2" class="responsive-image">
+<img src="maze_1_example_2.png" alt="the maze example 2" class="responsive-image">
 
 Note:
 1.There is only one ball and one destination in the maze.
@@ -7062,12 +7062,12 @@ You are given an n x n matrix isConnected where isConnected[i][j] = 1 if the ith
 Return the total number of provinces.
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2020/12/24/graph1.jpg" alt="547. Example 1 image" class="responsive-image">
+<img src="graph1.jpg" alt="547. Example 1 image" class="responsive-image">
 Input: isConnected = [[1,1,0],[1,1,0],[0,0,1]]
 Output: 2
 
 Example 2:
-<img src="https://assets.leetcode.com/uploads/2020/12/24/graph2.jpg" alt="547. Example 2 image" class="responsive-image">
+<img src="graph2.jpg" alt="547. Example 2 image" class="responsive-image">
 Input: isConnected = [[1,0,0],[0,1,0],[0,0,1]]
 Output: 3
 
@@ -9184,7 +9184,7 @@ You are given two non-empty linked lists representing two non-negative integers.
 You may assume the two numbers do not contain any leading zero, except the number 0 itself.
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2021/04/09/sumii-linked-list.jpg" alt="445 Example 1 image" class="responsive-image">
+<img src="sumii-linked-list.jpg" alt="445 Example 1 image" class="responsive-image">
 Input: l1 = [7,2,4,3], l2 = [5,6,4]
 Output: [7,8,0,7]
 
@@ -9301,19 +9301,19 @@ Example 1:
 Input: head = [3,2,0,-4], pos = 1
 Output: true
 Explanation: There is a cycle in the linked list, where tail connects to the second node.
-<img src="https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist.png" alt="Linked List Cycle example1" class="responsive-image">
+<img src="circularlinkedlist.png" alt="Linked List Cycle example1" class="responsive-image">
 
 Example 2:
 Input: head = [1,2], pos = 0
 Output: true
 Explanation: There is a cycle in the linked list, where tail connects to the first node.
-<img src="https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist_test2.png" alt="Linked List Cycle example2" class="responsive-image">
+<img src="circularlinkedlist_test2.png" alt="Linked List Cycle example2" class="responsive-image">
 
 Example 3:
 Input: head = [1], pos = -1
 Output: false
 Explanation: There is no cycle in the linked list.
-<img src="https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist_test3.png" alt="Linked List Cycle example3" class="responsive-image">
+<img src="circularlinkedlist_test3.png" alt="Linked List Cycle example3" class="responsive-image">
 
 Follow up:
 Can you solve it without using extra space?
@@ -9355,19 +9355,19 @@ Example 1:
 Input: head = [3,2,0,-4], pos = 1
 Output: tail connects to node index 1
 Explanation: There is a cycle in the linked list, where tail connects to the second node.
-<img src="https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist.png" alt="Linked List Cycle II example1" class="responsive-image">
+<img src="circularlinkedlist.png" alt="Linked List Cycle II example1" class="responsive-image">
 
 Example 2:
 Input: head = [1,2], pos = 0
 Output: tail connects to node index 0
 Explanation: There is a cycle in the linked list, where tail connects to the first node.
-<img src="https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist_test2.png" alt="Linked List Cycle II example2" class="responsive-image">
+<img src="circularlinkedlist_test2.png" alt="Linked List Cycle II example2" class="responsive-image">
 
 Example 3:
 Input: head = [1], pos = -1
 Output: no cycle
 Explanation: There is no cycle in the linked list.
-<img src="https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist_test3.png" alt="Linked List Cycle II example3" class="responsive-image">
+<img src="circularlinkedlist_test3.png" alt="Linked List Cycle II example3" class="responsive-image">
 ```python
 class Solution(object):
     def detectCycle(self, head):
@@ -9731,11 +9731,11 @@ L0 → Ln → L1 → Ln - 1 → L2 → Ln - 2 → …
 You may not modify the values in the list's nodes. Only nodes themselves may be changed. 
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2021/03/04/reorder1linked-list.jpg" alt="Example 1 image" class="responsive-image">
+<img src="reorder1linked-list.jpg" alt="Example 1 image" class="responsive-image">
 Input: head = [1,2,3,4]
 Output: [1,4,2,3]
 Example 2:
-<img src="https://assets.leetcode.com/uploads/2021/03/09/reorder2-linked-list.jpg" alt="Example 1 image" class="responsive-image">
+<img src="reorder2-linked-list.jpg" alt="Example 1 image" class="responsive-image">
 Input: head = [1,2,3,4,5]
 Output: [1,5,2,4,3]
 
@@ -10737,17 +10737,17 @@ random_index: the index of the node (range from 0 to n-1) that the random pointe
 Your code will only be given the head of the original linked list.
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2019/12/18/e1.png" alt="Example 1 image" class="responsive-image">
+<img src="e1.png" alt="Example 1 image" class="responsive-image">
 Input: head = [[7,null],[13,0],[11,4],[10,2],[1,0]]
 Output: [[7,null],[13,0],[11,4],[10,2],[1,0]]
 
 Example 2:
-<img src="https://assets.leetcode.com/uploads/2019/12/18/e2.png" alt="Example 2 image" class="responsive-image">
+<img src="e2.png" alt="Example 2 image" class="responsive-image">
 Input: head = [[1,1],[2,1]]
 Output: [[1,1],[2,1]]
 
 Example 3:
-<img src="https://assets.leetcode.com/uploads/2019/12/18/e3.png" alt="Example 3 image" class="responsive-image">
+<img src="e3.png" alt="Example 3 image" class="responsive-image">
 Input: head = [[3,null],[3,0],[3,null]]
 Output: [[3,null],[3,0],[3,null]]
 
@@ -11119,7 +11119,7 @@ Blind 75; 面经：Amazon，maxheap + minheap，用负数模拟minheap
 There are N network nodes, labelled 1 to N.
 Given times, a list of travel times as directed edges times[i] = (u, v, w), where u is the source node, v is the target node, and w is the time it takes for a signal to travel from source to target.
 Now, we send a signal from a certain node K. How long will it take for all nodes to receive the signal? If it is impossible, return -1.
-<img src="https://i.imgur.com/e6P0mDW.png" alt="network example" class="responsive-image">
+<img src="e6p0mdw.png" alt="network example" class="responsive-image">
 Example 1:
 Input: times = [[2,1,1],[2,3,1],[3,4,1]], N = 4, K = 2
 Output: 2
@@ -11428,13 +11428,13 @@ Given an m x n board of characters and a list of strings words, return all words
 Each word must be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once in a word.
  
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2020/11/07/search1.jpg" alt="board example 1" class="responsive-image">
+<img src="search1.jpg" alt="board example 1" class="responsive-image">
 
 Input: board = [["o","a","a","n"],["e","t","a","e"],["i","h","k","r"],["i","f","l","v"]], words = ["oath","pea","eat","rain"]
 Output: ["eat","oath"]
 
 Example 2:
-<img src="https://assets.leetcode.com/uploads/2020/11/07/search2.jpg" alt="board example 2" class="responsive-image">
+<img src="search2.jpg" alt="board example 2" class="responsive-image">
 
 Input: board = [["a","b"],["c","d"]], words = ["abcb"]
 Output: []
@@ -12682,12 +12682,12 @@ class Solution:
 Given an m x n binary matrix filled with 0's and 1's, find the largest square containing only 1's and return its area.
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2020/11/26/max1grid.jpg" alt="matrix example1" class="responsive-image">
+<img src="max1grid.jpg" alt="matrix example1" class="responsive-image">
 Input: matrix = [["1","0","1","0","0"],["1","0","1","1","1"],["1","1","1","1","1"],["1","0","0","1","0"]]
 Output: 4
 
 Example 2:
-<img src="https://assets.leetcode.com/uploads/2020/11/26/max1grid.jpg" alt="matrix example2" class="responsive-image">
+<img src="max1grid.jpg" alt="matrix example2" class="responsive-image">
 Input: matrix = [["0","1"],["1","0"]]
 Output: 1
 
@@ -13589,9 +13589,9 @@ class Solution:
 
 ### [84. Largest Rectangle in Histogram (Hard)](https://leetcode.com/problems/largest-rectangle-in-histogram/)
 Given n non-negative integers representing the histogram's bar height where the width of each bar is 1, find the area of largest rectangle in the histogram.
-<img src="https://assets.leetcode.com/uploads/2018/10/12/histogram.png" alt="histogram example" class="responsive-image">
+<img src="histogram.png" alt="histogram example" class="responsive-image">
 Above is a histogram where width of each bar is 1, given height = [2,1,5,6,2,3].
-<img src="https://assets.leetcode.com/uploads/2018/10/12/histogram_area.png" alt="largetst rectangle example" class="responsive-image">
+<img src="histogram_area.png" alt="largetst rectangle example" class="responsive-image">
 The largest rectangle is shown in the shaded area, which has area = 10 unit.
 
 Example:
@@ -13615,7 +13615,7 @@ class Solution:
 
 ### [42. Trapping Rain Water (Hard)](https://leetcode.com/problems/trapping-rain-water/)
 Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it is able to trap after raining.
-<img src="https://assets.leetcode.com/uploads/2018/10/22/rainwatertrap.png" alt="trapping rain water example" class="responsive-image">
+<img src="rainwatertrap.png" alt="trapping rain water example" class="responsive-image">
 The above elevation map is represented by array [0,1,0,2,1,0,1,3,2,1,2,1]. In this case, 6 units of rain water (blue section) are being trapped. Thanks Marcos for contributing this image!
 
 Example:
@@ -13714,7 +13714,7 @@ countAndSay(n) is the way you would "say" the digit string from countAndSay(n-1)
 To determine how you "say" a digit string, split it into the minimal number of groups so that each group is a contiguous section all of the same character. Then for each group, say the number of characters, then say the character. To convert the saying into a digit string, replace the counts with a number and concatenate every saying.
 
 For example, the saying and conversion for digit string "3322251":
-<img src="https://assets.leetcode.com/uploads/2020/10/23/countandsay.jpg" alt="example image 38" class="responsive-image">
+<img src="countandsay.jpg" alt="example image 38" class="responsive-image">
 Given a positive integer n, return the nth term of the count-and-say sequence. 
 
 Example 1:
@@ -14321,7 +14321,7 @@ Implement an iterator over a binary search tree (BST). Your iterator will be ini
 Calling next() will return the next smallest number in the BST.
 
 Example:
-<img src="https://assets.leetcode.com/uploads/2018/12/25/bst-tree.png" alt="BST example" class="responsive-image">
+<img src="bst-tree.png" alt="BST example" class="responsive-image">
 ```
 BSTIterator iterator = new BSTIterator(root);
 iterator.next();    // return 3
@@ -14521,7 +14521,7 @@ Return the root node of a binary search tree that matches the given preorder tra
 Example 1:
 Input: [8,5,1,7,10,12]
 Output: [8,5,10,1,7,null,12]
-<img src="https://assets.leetcode.com/uploads/2019/03/06/1266.png" alt="Construct Binary Search Tree from Preorder Traversal example" class="responsive-image">
+<img src="1266.png" alt="Construct Binary Search Tree from Preorder Traversal example" class="responsive-image">
 
 Note:
 1 <= preorder.length <= 100
@@ -14552,7 +14552,7 @@ If two nodes have the same position, then the value of the node that is reported
 Return an list of non-empty reports in order of X coordinate.  Every report will have a list of values of nodes.
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2019/01/31/1236_example_1.PNG" alt="Vertical Order Traversal of a Binary Tree exmaple1" class="responsive-image">
+<img src="1236_example_1.png" alt="Vertical Order Traversal of a Binary Tree exmaple1" class="responsive-image">
 Input: [3,9,20,null,null,15,7]
 Output: [[9],[3,15],[20],[7]]
 Explanation:
@@ -14563,7 +14563,7 @@ The node with value 20 occurs at position (1, -1);
 The node with value 7 occurs at position (2, -2).
 
 Example 2:
-<img src="https://assets.leetcode.com/uploads/2019/01/31/tree2.png" alt="Vertical Order Traversal of a Binary Tree exmaple2" class="responsive-image">
+<img src="tree2.png" alt="Vertical Order Traversal of a Binary Tree exmaple2" class="responsive-image">
 Input: [1,2,3,4,5,6,7]
 Output: [[4],[2],[1,5,6],[3],[7]]
 Explanation:
@@ -14598,7 +14598,7 @@ class Solution:
 
 ### [872. Leaf-Similar Trees (Easy)](https://leetcode.com/problems/leaf-similar-trees/)
 Consider all the leaves of a binary tree.  From left to right order, the values of those leaves form a leaf value sequence.
-<img src="https://s3-lc-upload.s3.amazonaws.com/uploads/2018/07/16/tree.png" alt="Leaf-Similar Trees example" class="responsive-image">
+<img src="tree.png" alt="Leaf-Similar Trees example" class="responsive-image">
 For example, in the given tree above, the leaf value sequence is (6, 7, 4, 9, 8).
 Two binary trees are considered leaf-similar if their leaf value sequence is the same.
 Return true if and only if the two given trees with head nodes root1 and root2 are leaf-similar.
@@ -14646,7 +14646,7 @@ Output: [7,4,1]
 Explanation:
 The nodes that are a distance 2 from the target node (with value 5)
 have values 7, 4, and 1.
-<img src="https://s3-lc-upload.s3.amazonaws.com/uploads/2018/06/28/sketch0.png" alt="All Nodes Distance K in Binary Tree example" class="responsive-image">
+<img src="sketch0.png" alt="All Nodes Distance K in Binary Tree example" class="responsive-image">
 Note that the inputs "root" and "target" are actually TreeNodes.
 The descriptions of the inputs above are just serializations of these objects.
 
@@ -14809,7 +14809,7 @@ Return the intersection of these two interval lists.
 (Formally, a closed interval [a, b] (with a <= b) denotes the set of real numbers x with a <= x <= b.  The intersection of two closed intervals is a set of real numbers that is either empty, or can be represented as a closed interval.  For example, the intersection of [1, 3] and [2, 4] is [2, 3].)
 
 Example 1:
-<img src="https://assets.leetcode.com/uploads/2019/01/30/interval1.png" alt="Interval List Intersections example" class="responsive-image">
+<img src="interval1.png" alt="Interval List Intersections example" class="responsive-image">
 Input: A = [[0,2],[5,10],[13,23],[24,25]], B = [[1,5],[8,12],[15,24],[25,26]]
 Output: [[1,2],[5,5],[8,10],[15,23],[24,24],[25,25]]
 Reminder: The inputs and the desired output are lists of Interval objects, and not arrays or lists.
