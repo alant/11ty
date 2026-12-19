@@ -69,6 +69,9 @@ body {
 .sidebar {
   flex: 0 0 200px; /* Width of sidebar */
   height: 100vh;
+  /* The visible viewport: on iOS 100vh is the height with the toolbars hidden, so the bottom
+     of the sidebar (the theme toggle) would sit behind Safari/Chrome's bottom bar */
+  height: 100dvh;
   border-right: 1px solid var(--border);
   overflow-y: auto; /* Allow vertical scrolling if content exceeds height */
   position: sticky;
@@ -124,6 +127,7 @@ body {
 .sidebar-theme {
   margin-top: auto;
   padding: 20px;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
 }
 
 /* Theme: a segmented control, so all three choices and the current one are visible without clicking. */
