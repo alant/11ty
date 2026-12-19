@@ -258,6 +258,7 @@ body {
   display: flex;
   flex-direction: column;
   padding: 40px;
+  overflow-wrap: break-word; /* Long unbroken text (e.g. [["JFK","SFO"],…]) wraps instead of widening the page */
 }
 
 /* Readable column: cap the line length and center it. The cap is on the children, not .content,

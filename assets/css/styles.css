@@ -293,3 +293,16 @@ pre[class*="language-"] {
 .pswp__caption:empty {
   display: none;
 }
+
+/* Plain ``` blocks (no language) hold problem statements: wrap long lines instead of widening the
+   page; spaces and line breaks are kept, so aligned text like matrices stays as written.
+   Code blocks with a language keep one line per line and scroll sideways. */
+.content pre:not([class*="language-"]) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
