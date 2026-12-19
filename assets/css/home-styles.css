@@ -275,6 +275,13 @@ body {
     background-color: var(--bg);
     transform: translateX(-100%);
     z-index: 1003;
+    overscroll-behavior: contain;
+  }
+
+  /* While the drawer is open, the page behind it doesn't scroll */
+  html:has(.sidebar.open),
+  html:has(.sidebar.open) body {
+    overflow: hidden;
   }
 
   .overlay {
