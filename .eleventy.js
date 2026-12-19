@@ -68,8 +68,9 @@ module.exports = function (eleventyConfig) {
   // Passthrough files
   eleventyConfig.addPassthroughCopy("assets");
 
-  // Agent instructions, not a page
+  // Repo docs and agent instructions, not pages
   eleventyConfig.ignores.add("AGENTS.md");
+  eleventyConfig.ignores.add("README.md");
 
   // Global data
   eleventyConfig.addGlobalData("currentYear", new Date().getFullYear());
