@@ -6,7 +6,7 @@
   --text: #1f2328;
   --muted: #444;
   --panel: rgb(229, 231, 235);
-  --panel-hover: var(--panel-hover);
+  --panel-hover: #eceef1;
   --border: #ccc;
   --link: #0969da;
   --link-hover: #007bff;
@@ -179,6 +179,7 @@ body {
 .sidebar-nav .submenu {
   list-style-type: none;
   padding-left: 15px;
+  padding-right: 10px; /* Keep the current-note highlight off the sidebar's border */
   margin-top: 0;
   max-height: 0;
   overflow: hidden;
@@ -201,6 +202,13 @@ body {
 
 .sidebar-nav .submenu a:hover {
   background-color: var(--panel-hover);
+}
+
+/* The note being read */
+.sidebar-nav .submenu a[aria-current="page"] {
+  color: var(--text);
+  background-color: var(--panel);
+  border-radius: 6px;
 }
 
 /* Toggle icon */

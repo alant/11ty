@@ -63,9 +63,21 @@
               <a href="#" class="submenu-toggle" id="notes-toggle">笔记 <span class="toggle-icon">▶</span></a>
               <ul class="submenu" id="notes-submenu">
                 {%- for note in collections.notes -%}
-                <li><a href="{{ note.url }}">{{ note.data.title }}</a></li>
+                <li><a href="{{ note.url }}"{% if note.url == page.url %} aria-current="page"{% endif %}>{{ note.data.title }}</a></li>
                 {%- endfor -%}
               </ul>
+              <script>
+                // Restore 笔记 before first paint: it stays however the reader left it. With no saved
+                // choice yet, it starts open on a note page (e.g. arriving from a link).
+                (() => {
+                  let state = null;
+                  try { state = localStorage.getItem('notesMenu'); } catch {}
+                  if (state === 'open' || (state === null && {{ (page.url.startsWith('/notes/')) | dump }})) {
+                    document.getElementById('notes-submenu').classList.add('open');
+                    document.getElementById('notes-toggle').classList.add('open');
+                  }
+                })();
+              </script>
             </li>
           </ul>
         </nav>
@@ -159,8 +171,9 @@
 
       notesToggle.addEventListener('click', (e) => {
         e.preventDefault();
-        notesSubmenu.classList.toggle('open');
-        notesToggle.classList.toggle('open');
+        const open = notesSubmenu.classList.toggle('open');
+        notesToggle.classList.toggle('open', open);
+        try { localStorage.setItem('notesMenu', open ? 'open' : 'closed'); } catch {}
       });
 
       // Theme toggle: Light / Auto (system) / Dark
