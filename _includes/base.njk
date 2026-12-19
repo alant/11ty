@@ -179,12 +179,12 @@
       const contentArea = document.querySelector('.content');
 
       backToTop.addEventListener('click', () => {
-        contentArea.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       // Show/hide back to top button based on scroll position
-      contentArea.addEventListener('scroll', () => {
-        if (contentArea.scrollTop > 300) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
           backToTop.classList.add('visible');
         } else {
           backToTop.classList.remove('visible');
