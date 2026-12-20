@@ -1,15 +1,17 @@
-// Finds photos with a GPS location in their EXIF. The repo is public, so an original photo's location
+// Finds photos with a GPS location in their EXIF or XMP. The repo is public, so an original photo's location
 // is readable on GitHub even though the site's resized copies drop all metadata.
 //
 //   node scripts/check-photo-gps.js [files...]          check these (default: every image in git)
-//   node scripts/check-photo-gps.js --strip [files...]  rewrite them without any metadata
+//   node scripts/check-photo-gps.js --staged            check the staged versions (what a commit would contain)
+//   node scripts/check-photo-gps.js --strip [files...]  rewrite them without any metadata (not HEIC)
 //
-// Runs from the pre-commit hook (.githooks/pre-commit) on staged images, and in deploy.yml on all.
+// Runs from the pre-commit hook (.githooks/pre-commit) with --staged, and in deploy.yml on all.
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const sharp = require("sharp");
 
 const IMAGE = /\.(jpe?g|png|webp|avif|heic|heif|tiff?)$/i;
+const git = (...args) => execFileSync("git", args, { maxBuffer: 1 << 30 });
 
 // True if the EXIF block (as sharp returns it: "Exif\0\0" + TIFF) has a GPS latitude or longitude
 function hasGps(exif) {
@@ -36,22 +38,32 @@ function hasGps(exif) {
 async function main() {
   const args = process.argv.slice(2);
   const strip = args[0] === "--strip";
-  let files = strip ? args.slice(1) : args;
+  const staged = args[0] === "--staged";
+  let files = strip || staged ? args.slice(1) : args;
   if (strip && !files.length) {
     console.error("--strip needs the files to rewrite");
     process.exit(1);
   }
-  if (!files.length) {
-    files = execFileSync("git", ["ls-files", "-z"]).toString().split("\0");
+  if (staged) {
+    files = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z").toString().split("\0");
+  } else if (!files.length) {
+    files = git("ls-files", "-z").toString().split("\0");
   }
-  files = files.filter((f) => IMAGE.test(f) && fs.existsSync(f));
+  files = files.filter((f) => IMAGE.test(f) && (staged || fs.existsSync(f)));
 
   if (strip) {
     for (const f of files) {
+      const { format, compression } = await sharp(f).metadata();
+      // sharp can read HEIC but its prebuilt binaries can't write it (AVIF, also "heif", is fine)
+      if (compression === "hevc") {
+        console.error(`can't rewrite HEIC: ${f} (export it as JPEG, or turn off location when sharing it)`);
+        process.exitCode = 1;
+        continue;
+      }
       // rotate() bakes in the EXIF orientation, since the rewritten file has no metadata to carry it.
       // Re-encoded at high quality: this is the original the site resizes from.
-      const { format } = await sharp(f).metadata();
-      const data = await sharp(f).rotate().toFormat(format, { quality: 95 }).toBuffer();
+      const out = format === "heif" ? "avif" : format;
+      const data = await sharp(f).rotate().toFormat(out, { quality: 95 }).toBuffer();
       fs.writeFileSync(f, data);
       console.log(`stripped metadata: ${f}`);
     }
@@ -60,8 +72,10 @@ async function main() {
 
   const located = [];
   for (const f of files) {
-    const { exif } = await sharp(f).metadata();
-    if (exif && hasGps(exif)) located.push(f);
+    // --staged reads the blob in the index: the working tree file may differ from what gets committed
+    const { exif, xmp } = await sharp(staged ? git("show", `:${f}`) : f).metadata();
+    const xmpGps = xmp && /GPS(Latitude|Longitude)\b/.test(xmp.toString("utf8"));
+    if ((exif && hasGps(exif)) || xmpGps) located.push(f);
   }
   if (located.length) {
     console.error("These photos contain a GPS location, which would be public in the repo:");

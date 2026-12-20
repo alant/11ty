@@ -1,5 +1,5 @@
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
-const { execSync } = require("child_process");
+const { execFileSync } = require("child_process");
 const markdownIt = require("markdown-it");
 const markdownItAttrs = require("markdown-it-attrs");
 const markdownItAnchor = require("markdown-it-anchor");
@@ -70,8 +70,9 @@ module.exports = function (eleventyConfig) {
   // in mixed notes there's no telling 都是ぷ (Chinese, then kana) from 開ける (one Japanese word).
   const japaneseRun = /[\p{sc=Hira}\p{sc=Kana}ー・〜～]*[\p{sc=Hira}\p{sc=Kana}][\p{sc=Hira}\p{sc=Kana}ー・〜～]*/gu;
   const kana = /[\p{sc=Hira}\p{sc=Kana}]/u;
-  // Whole elements to leave alone, comments, and tags; the text between them is what gets marked
-  const token = /<(script|style|pre|code|textarea|title)\b[\s\S]*?<\/\1>|<ruby>[\s\S]*?<\/ruby>|<!--[\s\S]*?-->|<[^>]*>/gi;
+  // Whole elements to leave alone, comments, and tags (a quoted attribute may contain ">");
+  // the text between them is what gets marked
+  const token = /<(script|style|pre|code|textarea|title)\b[\s\S]*?<\/\1>|<ruby>[\s\S]*?<\/ruby>|<!--[\s\S]*?-->|<(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
   const markJapanese = (text) => text.replace(japaneseRun, '<span lang="ja">$&</span>');
   eleventyConfig.addTransform("lang-ja", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html") || !kana.test(content)) return content;
@@ -108,7 +109,7 @@ module.exports = function (eleventyConfig) {
   // Notes collection — sorted by git last-commit date so order is consistent in CI/deployment
   const gitLastModified = (inputPath) => {
     try {
-      const out = execSync(`git log -1 --format=%ct -- ${JSON.stringify(inputPath)}`).toString().trim();
+      const out = execFileSync("git", ["log", "-1", "--format=%ct", "--", inputPath]).toString().trim();
       return out ? parseInt(out, 10) : 0;
     } catch { return 0; }
   };
@@ -118,7 +119,7 @@ module.exports = function (eleventyConfig) {
   // Day of a note's last commit (in the committer's time zone); empty for a file not committed yet
   eleventyConfig.addFilter("gitLastModifiedDay", (inputPath) => {
     try {
-      return execSync(`git log -1 --format=%cs -- ${JSON.stringify(inputPath)}`).toString().trim();
+      return execFileSync("git", ["log", "-1", "--format=%cs", "--", inputPath]).toString().trim();
     } catch { return ""; }
   });
 
