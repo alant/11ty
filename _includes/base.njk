@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
   <head>
       <!-- Google tag (gtag.js) -->
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-2C6GZ60BVJ"></script>
@@ -106,6 +106,16 @@
         <header>
           <button class="hamburger" id="hamburger">&#9776;</button>
           <h1>{{ title }}</h1>
+          {#- Written: the page's own `date:` front matter (Eleventy's fallback, the file time, isn't meaningful) #}
+          {%- set written = date | isoDay if date else "" %}
+          {%- set updated = page.inputPath | gitLastModifiedDay %}
+          {%- if written or updated %}
+          <p class="note-dates">
+            {%- if written %}写于 <time datetime="{{ written }}">{{ written }}</time>{% endif %}
+            {%- if written and updated and updated != written %} · {% endif %}
+            {%- if updated and updated != written %}更新于 <time datetime="{{ updated }}">{{ updated }}</time>{% endif -%}
+          </p>
+          {%- endif %}
         </header>
         <section>
           {{ content | safe }}

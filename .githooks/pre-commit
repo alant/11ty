@@ -1,0 +1,3 @@
+#!/bin/sh
+# Block committing photos that carry a GPS location (enabled by `npm install`, see package.json "prepare")
+git diff --cached --name-only --diff-filter=ACMR -z | xargs -0 node scripts/check-photo-gps.js --
