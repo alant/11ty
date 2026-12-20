@@ -33,6 +33,10 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # Backstop for commits that skipped the pre-commit hook (another machine, GitHub's web upload)
+      - name: Check photos for GPS locations
+        run: node scripts/check-photo-gps.js
+
       - name: Build the Eleventy site
         run: npx eleventy
 

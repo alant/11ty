@@ -223,6 +223,13 @@ pre[class*="language-"] {
   border-radius: 6px;
 }
 
+/* 写于 / 更新于 under a note's title */
+.note-dates {
+  margin-top: -0.5em;
+  font-size: 0.875em;
+  color: var(--muted);
+}
+
 /* Transparent diagrams stay readable in dark mode */
 .content section img {
   background-color: #fff;

@@ -1,5 +1,5 @@
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
-const { execSync } = require("child_process");
+const { execFileSync } = require("child_process");
 const markdownIt = require("markdown-it");
 const markdownItAttrs = require("markdown-it-attrs");
 const markdownItAnchor = require("markdown-it-anchor");
@@ -65,6 +65,35 @@ module.exports = function (eleventyConfig) {
     wrapper: (toc) => `<div class="toc">${toc}</div>`,
   });
 
+  // Pages are lang="zh-CN", so Japanese would render in a Chinese font. Mark kana (and a <ruby>
+  // whose reading is kana) as lang="ja" so it gets a Japanese font. Kanji outside ruby stay Chinese:
+  // in mixed notes there's no telling 都是ぷ (Chinese, then kana) from 開ける (one Japanese word).
+  const japaneseRun = /[\p{sc=Hira}\p{sc=Kana}ー・〜～]*[\p{sc=Hira}\p{sc=Kana}][\p{sc=Hira}\p{sc=Kana}ー・〜～]*/gu;
+  const kana = /[\p{sc=Hira}\p{sc=Kana}]/u;
+  // Whole elements to leave alone, comments, and tags (a quoted attribute may contain ">");
+  // the text between them is what gets marked
+  const token = /<(script|style|pre|code|textarea|title)\b[\s\S]*?<\/\1>|<ruby>[\s\S]*?<\/ruby>|<!--[\s\S]*?-->|<(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
+  const markJapanese = (text) => text.replace(japaneseRun, '<span lang="ja">$&</span>');
+  eleventyConfig.addTransform("lang-ja", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html") || !kana.test(content)) return content;
+    let out = "";
+    let last = 0;
+    for (const m of content.matchAll(token)) {
+      out += markJapanese(content.slice(last, m.index));
+      const t = m[0];
+      out += t.startsWith("<ruby>") && kana.test(t.match(/<rt>([\s\S]*?)<\/rt>/)?.[1] || "")
+        ? t.replace("<ruby>", '<ruby lang="ja">')
+        : t;
+      last = m.index + t.length;
+    }
+    return out + markJapanese(content.slice(last));
+  });
+
+  // `draft: true` in front matter: shown by `npx eleventy --serve`, left out of the published build
+  eleventyConfig.addPreprocessor("drafts", "*", (data) => {
+    if (data.draft && process.env.ELEVENTY_RUN_MODE === "build") return false;
+  });
+
   // Passthrough files
   eleventyConfig.addPassthroughCopy("assets");
 
@@ -80,10 +109,19 @@ module.exports = function (eleventyConfig) {
   // Notes collection — sorted by git last-commit date so order is consistent in CI/deployment
   const gitLastModified = (inputPath) => {
     try {
-      const out = execSync(`git log -1 --format=%ct -- ${JSON.stringify(inputPath)}`).toString().trim();
+      const out = execFileSync("git", ["log", "-1", "--format=%ct", "--", inputPath]).toString().trim();
       return out ? parseInt(out, 10) : 0;
     } catch { return 0; }
   };
+
+  // Dates as YYYY-MM-DD. Front matter dates are read as UTC, so format in UTC to keep the day as written.
+  eleventyConfig.addFilter("isoDay", (date) => new Date(date).toISOString().slice(0, 10));
+  // Day of a note's last commit (in the committer's time zone); empty for a file not committed yet
+  eleventyConfig.addFilter("gitLastModifiedDay", (inputPath) => {
+    try {
+      return execFileSync("git", ["log", "-1", "--format=%cs", "--", inputPath]).toString().trim();
+    } catch { return ""; }
+  });
 
   eleventyConfig.addCollection("notes", function(collectionApi) {
     // A note is a single file (notes/name.md) or, when it has photos, a folder (notes/name/index.md)

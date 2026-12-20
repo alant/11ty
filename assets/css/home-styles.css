@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap');
-
 /* Theme colors. Auto follows the system; data-theme="light"/"dark" on <html> pins one. */
 :root {
   --bg: #ffffff;
@@ -51,9 +49,22 @@
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'Noto Sans SC', Arial, sans-serif;
+  /* System fonts only: nothing to download (a Chinese web font is megabytes, and Google Fonts is
+     often unreachable in China). Latin fonts come first so English uses them; the browser takes
+     each Chinese character from the first CJK font the device has. */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC",
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.7; /* CJK text needs more room between lines than Latin */
   margin: 0;
   padding: 0;
+}
+
+/* Japanese (marked lang="ja" at build time) gets Japanese glyph shapes */
+:lang(ja) {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, "Yu Gothic", YuGothic, "Noto Sans CJK JP", "Noto Sans JP",
+    sans-serif;
 }
 
 /* The whole site (nav, content, TOC) is one centered column; on wide screens the extra space
@@ -377,6 +388,10 @@ th {
 
 tr:nth-child(even) {
   background-color: var(--row-alt);
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.35;
 }
 
 h1 {
