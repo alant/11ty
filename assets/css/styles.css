@@ -244,12 +244,12 @@ pre[class*="language-"] {
 
 /* Reference shots (receipts, tickets): a small thumbnail, click for the full photo */
 .content img.thumb {
-  max-width: 240px;
+  max-width: min(240px, 100%);
 }
 
 /* Between a thumbnail and full width, for a photo that doesn't need the whole column */
 .content img.medium {
-  max-width: 480px;
+  max-width: min(480px, 100%);
 }
 
 /* {% gallery %}: a grid of same-shape thumbnails */
