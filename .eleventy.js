@@ -28,7 +28,9 @@ module.exports = function (eleventyConfig) {
   const renderImage = markdownLibrary.renderer.rules.image;
   markdownLibrary.renderer.rules.image = (tokens, idx, options, env, self) => {
     const token = tokens[idx];
-    if ((token.attrGet("class") || "").split(" ").includes("thumb")) token.attrSet("sizes", "240px");
+    const classes = (token.attrGet("class") || "").split(" ");
+    if (classes.includes("thumb")) token.attrSet("sizes", "240px");
+    if (classes.includes("medium")) token.attrSet("sizes", "(max-width: 512px) 100vw, 480px");
     if (env.inGallery) token.attrSet("sizes", "(max-width: 768px) 50vw, 260px");
     return renderImage(tokens, idx, options, env, self);
   };
@@ -54,6 +56,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
     formats: ["avif", "webp", "auto"], // "auto": the fallback keeps the original format (PNG keeps transparency)
     widths: [480, 960, 1600],
+    // Keep every frame of an animated GIF; such images then skip AVIF (it can't animate here)
+    // and come out as animated WebP with a GIF fallback
+    sharpOptions: { animated: true },
     defaultAttributes: {
       loading: "lazy",
       decoding: "async",
@@ -116,6 +121,9 @@ module.exports = function (eleventyConfig) {
 
   // Dates as YYYY-MM-DD. Front matter dates are read as UTC, so format in UTC to keep the day as written.
   eleventyConfig.addFilter("isoDay", (date) => new Date(date).toISOString().slice(0, 10));
+  // Page URLs keep their Chinese characters; percent-encode them for absolute links (canonical).
+  // Segment by segment, so a "#" or "?" in a name (notes/C#) is escaped too and the "/" are kept.
+  eleventyConfig.addFilter("encodeUrlPath", (url) => url.split("/").map(encodeURIComponent).join("/"));
   // Day of a note's last commit (in the committer's time zone); empty for a file not committed yet
   eleventyConfig.addFilter("gitLastModifiedDay", (inputPath) => {
     try {
