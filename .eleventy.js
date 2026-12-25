@@ -101,6 +101,8 @@ module.exports = function (eleventyConfig) {
 
   // Passthrough files
   eleventyConfig.addPassthroughCopy("assets");
+  // Browsers and crawlers ask for /favicon.ico by default; assets/favicon.svg is the source
+  eleventyConfig.addPassthroughCopy("favicon.ico");
 
   // Repo docs and agent instructions, not pages
   eleventyConfig.ignores.add("AGENTS.md");
