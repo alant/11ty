@@ -17,6 +17,8 @@ AVIF/WebP versions, and the originals, with their GPS data, are never published.
 
 ![receipt](receipt.jpg "caption"){.thumb}      ← small thumbnail, for reference shots
 
+![map](map.jpg "caption"){.medium}             ← half width, between a thumbnail and full size
+
 {% gallery %}
 ![sashimi](sashimi.jpg "刺身")
 ![dessert](dessert.jpg "甜品")

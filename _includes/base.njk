@@ -256,7 +256,8 @@
       // The largest generated size, from the <picture>'s WebP sources (or the <img> itself)
       const largest = (img) => {
         const srcset = img.closest('picture')?.querySelector('source[type="image/webp"]')?.srcset || img.srcset;
-        const candidates = srcset.split(',').map(c => c.trim().split(/\s+/)).map(([src, w]) => ({ src, w: parseInt(w) }));
+        // A lone candidate has no "480w" descriptor (the source was smaller than every width): it's the <img>'s own size
+        const candidates = srcset.split(',').map(c => c.trim().split(/\s+/)).map(([src, w]) => ({ src, w: parseInt(w) || parseInt(img.getAttribute('width')) }));
         return candidates.length && candidates[0].src ? candidates.reduce((a, b) => (b.w > a.w ? b : a)) : { src: img.src, w: img.naturalWidth };
       };
       const dataSource = photos.map(img => {

@@ -213,7 +213,7 @@ pre[class*="language-"] {
 }
 
 .content figure img,
-.content section > p > img {
+.content section > p img {
   display: block;
   max-width: 100%;
   max-height: 70vh; /* A tall (portrait) photo never fills the whole screen */
@@ -243,8 +243,13 @@ pre[class*="language-"] {
 }
 
 /* Reference shots (receipts, tickets): a small thumbnail, click for the full photo */
-.content figure img.thumb {
+.content img.thumb {
   max-width: 240px;
+}
+
+/* Between a thumbnail and full width, for a photo that doesn't need the whole column */
+.content img.medium {
+  max-width: 480px;
 }
 
 /* {% gallery %}: a grid of same-shape thumbnails */
