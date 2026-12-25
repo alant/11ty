@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: 汤浩简介
+title: 简介
 date:
 ---
 

@@ -121,6 +121,8 @@ module.exports = function (eleventyConfig) {
 
   // Dates as YYYY-MM-DD. Front matter dates are read as UTC, so format in UTC to keep the day as written.
   eleventyConfig.addFilter("isoDay", (date) => new Date(date).toISOString().slice(0, 10));
+  // Page URLs keep their Chinese characters; percent-encode them for absolute links (canonical)
+  eleventyConfig.addFilter("encodeURI", encodeURI);
   // Day of a note's last commit (in the committer's time zone); empty for a file not committed yet
   eleventyConfig.addFilter("gitLastModifiedDay", (inputPath) => {
     try {
